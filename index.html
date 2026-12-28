@@ -86,7 +86,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .hero-photo{position:absolute;inset:0;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
 
-.duo{--r:clamp(100px,12vw,150px);position:absolute;z-index:4;right:max(var(--gut-r),calc((100vw - 1200px)/2 + 20px));bottom:0;transform:translateY(48%);width:calc(var(--r)*3);height:calc(var(--r)*2.67)}
+.duo{--r:clamp(96px,11vw,150px);position:relative;flex:none;width:calc(var(--r)*3);height:calc(var(--r)*2.67)}
 .c{position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;text-decoration:none;transition:transform .2s}
 .c:hover{transform:scale(1.04)}
 .c-p{right:0;top:0;background:var(--purple);color:#fff}
@@ -100,21 +100,22 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .c-txt em{font-style:normal;font-family:var(--hand);font-size:clamp(1rem,1.5vw,1.25rem);line-height:1}
 
 /* úvodní prohlášení */
-.intro{padding-top:clamp(170px,15vw,200px)}
-.big{font-size:clamp(2.6rem,7.4vw,6rem);line-height:1;letter-spacing:-.035em;font-weight:700;max-width:12em}
+.intro{padding-block:clamp(56px,7vw,96px) clamp(64px,8vw,110px)}
+.big{font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:700}
 .big .o{position:relative;white-space:nowrap}
 .big .o::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;top:.12em;bottom:.02em;border-radius:999px;background:var(--orange)}
 .big .p{color:var(--purple)}
 .big .m{color:var(--magenta)}
-.intro-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:44px;align-items:end}
-.intro-row p{font-size:1.2rem;max-width:34em}
-.intro-row .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-@media (max-width:800px){.intro-row{grid-template-columns:1fr}.intro-row .btns{justify-content:flex-start}}
+.intro-grid{display:flex;align-items:center;justify-content:space-between;gap:clamp(28px,5vw,72px)}
+.intro-text{min-width:0}
+.intro-text p{font-size:1.2rem;max-width:34em;margin-top:28px}
+.intro-text .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:860px){.intro-grid{flex-direction:column-reverse;align-items:flex-start}.duo{--r:clamp(90px,26vw,120px);align-self:center}}
 
 /* o nás */
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
 .story-photo{position:relative}
-.story-photo img{border-radius:999px 999px 28px 28px;aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+.story-photo img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
 .story-photo .note{position:absolute;right:-10px;bottom:28px;background:#fff;padding:8px 18px;border-radius:12px;box-shadow:0 10px 30px -12px rgba(42,16,72,.5);font-size:1.5rem;color:var(--purple);line-height:1.1}
 .story h2{margin-bottom:28px}
 .story p+p{margin-top:16px}
@@ -137,37 +138,33 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .d-reg{background:var(--lilac)}
 .d-spec{background:var(--orange)}
 .d-in{border:2.5px solid #fff}
-.events{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
-.ev{display:grid;grid-template-columns:90px 120px minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.18)}
-.ev-m{font-weight:700;font-size:.95rem;color:#ddd0f3;display:flex;align-items:center;gap:10px}
-.ev-d{display:flex;align-items:baseline;gap:8px}
-.ev-d b{font-size:2.4rem;line-height:1;letter-spacing:-.03em}
+.events{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ev{position:relative;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:22px;padding:20px}
+.ev-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.ev-m{font-weight:700;font-size:.95rem;color:#ddd0f3;display:flex;align-items:center;gap:8px}
+.ev-d{display:flex;align-items:baseline;gap:6px}
+.ev-d b{font-size:2.3rem;line-height:1;letter-spacing:-.03em}
 .ev-d small{font-size:.85rem;color:#ddd0f3;font-weight:700}
-.ev h3{font-size:1.25rem}
-.ev p{color:#ddd0f3;font-size:.98rem}
+.ev h3{font-size:1.15rem}
+.ev p{color:#ddd0f3;font-size:.95rem}
 .ev .host{color:#fff;font-weight:600}
 .ev .host::before{content:"Host: ";color:var(--orange)}
-.ev-go{justify-self:end}
-.ev-go a{color:var(--deep);background:var(--orange);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;font-size:.92rem;white-space:nowrap;display:inline-block}
-.ev-go span{font-size:.85rem;color:#ddd0f3;white-space:nowrap}
-.ev.next{background:var(--purple);border-radius:20px;border-bottom-color:transparent;padding:22px 20px;margin:8px -20px;position:relative}
+.ev-go{margin-top:auto;padding-top:10px}
+.ev-go a{color:var(--deep);background:var(--orange);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;font-size:.92rem;display:inline-block}
+.ev-go span{font-size:.85rem;color:#ddd0f3}
+.ev.next{grid-column:span 2;background:var(--purple);border-color:var(--purple);padding:26px}
+.ev.next .ev-d b{font-size:3.4rem}
+.ev.next h3{font-size:1.6rem}
 .ev.next .ev-m,.ev.next p,.ev.next .ev-d small{color:#f1e9ff}
-.ev.next::after{content:"Nejbližší!";position:absolute;top:-14px;left:16px;background:var(--orange);color:var(--deep);font-family:var(--hand);font-weight:700;font-size:1.05rem;line-height:1;padding:6px 12px;border-radius:8px;transform:rotate(-4deg)}
-@media (max-width:760px){
-  .ev{grid-template-columns:76px minmax(0,1fr);gap:4px 16px;padding:18px 0}
-  .ev-m{grid-column:1;grid-row:1}
-  .ev-d{grid-column:1;grid-row:2;flex-direction:column;gap:0}
-  .ev-what{grid-column:2;grid-row:1/3}
-  .ev-go{grid-column:2;justify-self:start;margin-top:10px}
-  .ev.next{margin:14px -12px;padding:22px 12px}
-}
-.topics{margin-top:56px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 40px;align-items:start}
-.topics h3{font-size:1.5rem}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-weight:600}
+.ev.next::after{content:"Nejbližší!";position:absolute;top:-14px;right:20px;background:var(--orange);color:var(--deep);font-family:var(--hand);font-weight:700;font-size:1.05rem;line-height:1;padding:6px 12px;border-radius:8px;transform:rotate(-4deg)}
+.ev.topics{grid-column:span 2;background:transparent;border-style:dashed}
+.topics h3{font-size:1.3rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem}
 .chip i{font-style:normal;color:var(--orange)}
-.topics p{grid-column:2;color:#ddd0f3;font-size:.92rem}
-@media (max-width:760px){.topics{grid-template-columns:1fr}.topics p{grid-column:1}}
+.topics p{margin-top:8px;font-size:.88rem}
+@media (max-width:1000px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.events{grid-template-columns:1fr}.ev.next,.ev.topics{grid-column:auto}}
 
 /* členství */
 .club{background:var(--orange);color:var(--deep);overflow:hidden}
@@ -316,23 +313,23 @@ footer a{color:#fff}
   <div class="hero-photo">
     <img src="img/skupinova.webp" alt="Skupinová fotka Podnikavek – usměvavé ženy se jmenovkami mávají do objektivu" width="1400" height="933">
   </div>
-  <div class="duo">
-    <a class="c c-p" href="#pridej-se"><span class="c-txt"><small>Chceš mezi nás?</small><b>Přidej se</b><em>tady →</em></span></a>
-    <a class="c c-o" href="#kalendar"><span class="lens"></span><span class="c-txt"><small>Nejbližší setkání</small><b>čt 7. 1.</b><em>Vize 2027</em></span></a>
-  </div>
 </div>
 
 <!-- PROHLÁŠENÍ -->
 <section class="intro" id="uvod">
-  <div class="wrap">
-    <h1 class="big"><span class="p">Spojení.</span> <span class="o">Energie.</span> <span class="m">Inspirace.</span> Růst.</h1>
-    <div class="intro-row">
+  <div class="wrap intro-grid">
+    <div class="intro-text">
+      <h1 class="big"><span class="p">Spojení.</span> <span class="o">Energie.</span><br><span class="m">Inspirace.</span> Růst.</h1>
       <p><b>Podnikající ženy, neformálně Podnikavky.</b> Setkání a klub pro ženy, které podnikají, nebo s podnikáním začínají. Přednášky s hosty, otevřené sdílení, kontakty a spolupráce. Přerov a Olomoucký kraj.</p>
       <div class="btns">
         <a class="btn purple" href="#kalendar">Termíny 2027</a>
         <a class="btn line" href="#clenstvi">Kolik to stojí</a>
       </div>
     </div>
+    <div class="duo">
+        <a class="c c-p" href="#pridej-se"><span class="c-txt"><small>Chceš mezi nás?</small><b>Přidej se</b><em>tady →</em></span></a>
+        <a class="c c-o" href="#kalendar"><span class="lens"></span><span class="c-txt"><small>Nejbližší setkání</small><b>čt 7. 1.</b><em>Vize 2027</em></span></a>
+      </div>
   </div>
 </section>
 
@@ -374,57 +371,83 @@ footer a{color:#fff}
       <p>Pravidelná setkání jsou ve čtvrtek v InHubu Přerov. Čas pošleme po přihlášení. Na akce s InHubem se registruješ přímo u InHubu.</p>
     </div>
     <ol class="events">
-      <li class="ev next"><span class="ev-m"><i class="dot d-in"></i>leden</span><span class="ev-d"><b>7</b><small>čt</small></span>
-        <div class="ev-what"><h3>Workshop Vize 2027</h3><p class="host">Dita Palaščáková</p><p>ve spolupráci s InHubem</p></div>
-        <div class="ev-go"><a href="https://inhubprerov.eu/workshop-vize-2027/" target="_blank" rel="noopener">Registrace u InHubu →</a></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-reg"></i>únor</span><span class="ev-d"><b>11</b><small>čt</small></span>
-        <div class="ev-what"><h3>AI: jak si zjednodušit podnikání</h3><p class="host">Martin Šimek, Napojeno</p><p>InHub Přerov</p></div>
-        <div class="ev-go"><a href="#pridej-se">Přihlásit se</a></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-reg"></i>březen</span><span class="ev-d"><b>18</b><small>čt</small></span>
-        <div class="ev-what"><h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p></div>
-        <div class="ev-go"><span>v ceně členství</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-reg"></i>duben</span><span class="ev-d"><b>15</b><small>čt</small></span>
-        <div class="ev-what"><h3>Time management: podnikání a rodina</h3><p class="host">Petra Poledňáková, AP camp</p><p>InHub Přerov</p></div>
-        <div class="ev-go"><span>v ceně členství</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-spec"></i>květen</span><span class="ev-d"><b>14.–16.</b></span>
-        <div class="ev-what"><h3>Víkendový pobyt</h3><p>pá–ne · místo upřesníme</p></div>
-        <div class="ev-go"><span>členská cena</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-reg"></i>květen</span><span class="ev-d"><b>20</b><small>čt</small></span>
-        <div class="ev-what"><h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p></div>
-        <div class="ev-go"><span>v ceně členství</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-reg"></i>červen</span><span class="ev-d"><b>17</b><small>čt</small></span>
-        <div class="ev-what"><h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p></div>
-        <div class="ev-go"><span>v ceně členství</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-spec"></i>červenec</span><span class="ev-d"><b>?</b></span>
-        <div class="ev-what"><h3>Turistika</h3><p>termín upřesníme</p></div>
-        <div class="ev-go"><span>členská cena</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-spec"></i>srpen</span><span class="ev-d"><b>?</b></span>
-        <div class="ev-what"><h3>Letní piknik</h3><p>park Michalov, Přerov · termín upřesníme</p></div>
-        <div class="ev-go"><span>členská cena</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-in"></i>září</span><span class="ev-d"><b>16</b><small>čt</small></span>
-        <div class="ev-what"><h3>Setkání ve spolupráci s InHubem</h3><p>InHub Přerov</p></div>
-        <div class="ev-go"><span>registrace u InHubu</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-reg"></i>říjen</span><span class="ev-d"><b>21</b><small>čt</small></span>
-        <div class="ev-what"><h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p></div>
-        <div class="ev-go"><span>v ceně členství</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-reg"></i>listopad</span><span class="ev-d"><b>18</b><small>čt</small></span>
-        <div class="ev-what"><h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p></div>
-        <div class="ev-go"><span>v ceně členství</span></div></li>
-      <li class="ev"><span class="ev-m"><i class="dot d-spec"></i>prosinec</span><span class="ev-d"><b>3</b><small>pá</small></span>
-        <div class="ev-what"><h3>Oslava a ohlédnutí za rokem</h3><p>místo upřesníme</p></div>
-        <div class="ev-go"><span>členská cena</span></div></li>
+      <li class="ev next">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-in"></i>leden</span><span class="ev-d"><b>7</b><small>čt</small></span></div>
+        <h3>Workshop Vize 2027</h3><p class="host">Dita Palaščáková</p><p>ve spolupráci s InHubem</p>
+        <div class="ev-go"><a href="https://inhubprerov.eu/workshop-vize-2027/" target="_blank" rel="noopener">Registrace u InHubu →</a></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>únor</span><span class="ev-d"><b>11</b><small>čt</small></span></div>
+        <h3>AI: jak si zjednodušit podnikání</h3><p class="host">Martin Šimek, Napojeno</p><p>InHub Přerov</p>
+        <div class="ev-go"><a href="#pridej-se">Přihlásit se</a></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>březen</span><span class="ev-d"><b>18</b><small>čt</small></span></div>
+        <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
+        <div class="ev-go"><span>v ceně členství</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>duben</span><span class="ev-d"><b>15</b><small>čt</small></span></div>
+        <h3>Time management: podnikání a rodina</h3><p class="host">Petra Poledňáková, AP camp</p><p>InHub Přerov</p>
+        <div class="ev-go"><span>v ceně členství</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-spec"></i>květen</span><span class="ev-d"><b>14.–16.</b><small>pá–ne</small></span></div>
+        <h3>Víkendový pobyt</h3><p>místo upřesníme</p>
+        <div class="ev-go"><span>členská cena</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>květen</span><span class="ev-d"><b>20</b><small>čt</small></span></div>
+        <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
+        <div class="ev-go"><span>v ceně členství</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>červen</span><span class="ev-d"><b>17</b><small>čt</small></span></div>
+        <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
+        <div class="ev-go"><span>v ceně členství</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-spec"></i>červenec</span><span class="ev-d"><b>?</b></span></div>
+        <h3>Turistika</h3><p>termín upřesníme</p>
+        <div class="ev-go"><span>členská cena</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-spec"></i>srpen</span><span class="ev-d"><b>?</b></span></div>
+        <h3>Letní piknik</h3><p>park Michalov, Přerov · termín upřesníme</p>
+        <div class="ev-go"><span>členská cena</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-in"></i>září</span><span class="ev-d"><b>16</b><small>čt</small></span></div>
+        <h3>Setkání ve spolupráci s InHubem</h3><p>InHub Přerov</p>
+        <div class="ev-go"><span>registrace u InHubu</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>říjen</span><span class="ev-d"><b>21</b><small>čt</small></span></div>
+        <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
+        <div class="ev-go"><span>v ceně členství</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>listopad</span><span class="ev-d"><b>18</b><small>čt</small></span></div>
+        <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
+        <div class="ev-go"><span>v ceně členství</span></div>
+      </li>
+      <li class="ev">
+        <div class="ev-top"><span class="ev-m"><i class="dot d-spec"></i>prosinec</span><span class="ev-d"><b>3</b><small>pá</small></span></div>
+        <h3>Oslava a ohlédnutí za rokem</h3><p>místo upřesníme</p>
+        <div class="ev-go"><span>členská cena</span></div>
+      </li>
+      <li class="ev topics">
+        <h3>Na jaře probereme</h3>
+        <div class="chips">
+          <span class="chip">AI <i>11. 2.</i></span>
+          <span class="chip">Time management <i>15. 4.</i></span>
+          <span class="chip">Sebeprezentace naživo</span>
+          <span class="chip">Sebeprezentace online</span>
+          <span class="chip">Finance: sebehodnota a cenotvorba</span>
+        </div>
+        <p>Další hosty postupně oznámíme na Instagramu.</p>
+      </li>
     </ol>
-    <div class="topics">
-      <h3>Na jaře probereme</h3>
-      <div class="chips">
-        <span class="chip">AI <i>11. 2.</i></span>
-        <span class="chip">Time management <i>15. 4.</i></span>
-        <span class="chip">Sebeprezentace naživo</span>
-        <span class="chip">Sebeprezentace online</span>
-        <span class="chip">Finance: sebehodnota a cenotvorba</span>
-      </div>
-      <p>Další hosty postupně oznámíme na Instagramu.</p>
-    </div>
   </div>
 </section>
 

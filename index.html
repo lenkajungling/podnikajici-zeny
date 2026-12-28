@@ -120,6 +120,8 @@ h3.sub{margin-top:48px}
 .cal-body{min-width:0}
 .cal-body h3{font-size:1.05rem;margin:2px 0 2px}
 .cal-body p{margin:0;color:var(--muted);font-size:.92rem}
+.cal-link{display:inline-block;margin-top:8px;font-weight:600;font-size:.92rem;color:var(--brand)}
+.cal-link:hover{color:var(--brand-dark)}
 .cal-body .cal-host{color:var(--brand);font-weight:600;margin-top:4px}
 .cal-body .cal-note{color:var(--ink);font-weight:500;margin-top:4px}
 .next-label{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--brand)}
@@ -313,11 +315,11 @@ footer a{color:#fff}
   <div class="wrap">
     <p class="eyebrow">Kalendář akcí 2027</p>
     <h2>Kdy se potkáme</h2>
-    <p class="intro">Pravidelná setkání jsou ve čtvrtek v InHubu Přerov. Přesný čas pošleme po přihlášení.</p>
+    <p class="intro">Pravidelná setkání jsou ve čtvrtek v InHubu Přerov. Přesný čas pošleme po přihlášení. Na akce ve spolupráci s InHubem se registruješ přímo u InHubu.</p>
     <ol class="cal">
       <li class="cal-item next">
         <div class="cal-date"><b>7</b><span>leden</span><small>čt</small></div>
-        <div class="cal-body"><span class="next-label">Nejbližší</span><h3>Setkání podnikajících žen</h3><p>ve spolupráci s InHubem</p><p class="cal-host">Host: Dita Palaščáková</p><span class="tag t-inhub">Akce s InHubem</span></div>
+        <div class="cal-body"><span class="next-label">Nejbližší</span><h3>Setkání podnikajících žen</h3><p>ve spolupráci s InHubem</p><p class="cal-host">Host: Dita Palaščáková</p><a class="cal-link" href="https://inhubprerov.eu/workshop-vize-2027/" target="_blank" rel="noopener">Registrace na webu InHubu →</a><span class="tag t-inhub">Akce s InHubem</span></div>
       </li>
       <li class="cal-item">
         <div class="cal-date"><b>11</b><span>únor</span><small>čt</small></div>
@@ -521,7 +523,7 @@ footer a{color:#fff}
         </div>
         <label>Mám zájem o *<select id="f-zajem" name="zajem" required>
           <option value="">Vyber…</option>
-          <option>Nejbližší setkání (7. ledna)</option>
+          <option>Únorové setkání (11. února)</option>
           <option>Jiné setkání (napiš do poznámky)</option>
           <option>Roční členství</option>
           <option>Zatím jen informace</option>

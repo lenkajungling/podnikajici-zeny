@@ -86,7 +86,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .hero-photo{position:absolute;inset:0;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
 
-.duo{--r:clamp(96px,11vw,150px);position:relative;flex:none;width:calc(var(--r)*3);height:calc(var(--r)*2.67)}
+.duo{--r:clamp(96px,11vw,150px);position:relative;z-index:5;flex:none;width:calc(var(--r)*3);height:calc(var(--r)*2.67);margin-top:calc(var(--r)*-1.25)}
 .c{position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;text-decoration:none;transition:transform .2s}
 .c:hover{transform:scale(1.04)}
 .c-p{right:0;top:0;background:var(--purple);color:#fff}
@@ -100,15 +100,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .c-txt em{font-style:normal;font-family:var(--hand);font-size:clamp(1rem,1.5vw,1.25rem);line-height:1}
 
 /* úvodní prohlášení */
-.intro{padding-block:clamp(56px,7vw,96px) clamp(64px,8vw,110px)}
+.intro{padding-block:clamp(24px,3vw,40px) clamp(64px,8vw,110px)}
 .big{font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:700}
-.intro-grid{display:flex;align-items:center;justify-content:space-between;gap:clamp(28px,5vw,72px)}
-.intro-text{min-width:0}
-.intro-text p{font-size:1.2rem;max-width:34em;margin-top:28px}
-.intro-text .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-@media (max-width:860px){.duo{display:none}}
-.next-m{display:none}
-@media (max-width:860px){.next-m{display:flex;flex-direction:column;margin-top:24px;padding:14px 18px;border-radius:18px;background:var(--orange);color:var(--deep);text-decoration:none;font-weight:700}.next-m span{font-size:.85rem;font-weight:600}}
+.intro-top{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,4vw,60px)}
+.intro-bottom{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:24px 48px;align-items:end;margin-top:clamp(28px,4vw,48px)}
+.intro-bottom p{font-size:1.2rem;max-width:36em}
+.intro-bottom .btns{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){.intro-top{flex-direction:column-reverse;align-items:stretch}.duo{--r:clamp(76px,22vw,104px);align-self:flex-end}.intro-bottom{grid-template-columns:1fr}}
 
 /* o nás */
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
@@ -176,7 +174,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .club-sub{font-size:1.25rem;font-weight:600;margin-top:18px;max-width:30em}
 .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px;max-width:980px}
 .offer{background:#fff;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:10px;position:relative}
-.offer.star{background:var(--deep);color:#fff}
+.offer.star{background:#fff;box-shadow:inset 0 0 0 3px var(--purple)}
 .offer h3{font-size:1.3rem}
 .price{font-size:clamp(3rem,6vw,4.4rem);font-weight:700;line-height:1;letter-spacing:-.04em}
 .price small{font-size:1rem;letter-spacing:0;font-weight:600;opacity:.75}
@@ -206,10 +204,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .rule-list li{border-radius:24px;padding:26px 26px 28px;transition:transform .2s}
 .rule-list li:hover{transform:translateY(-3px)}
 .rule-list b{display:block;font-size:1.45rem;line-height:1.15;margin-bottom:8px;letter-spacing:-.01em}
-.rule-list li:nth-child(3n+1){background:var(--purple);color:#fff}
-.rule-list li:nth-child(3n+2){background:var(--mist)}
-.rule-list li:nth-child(3n){background:var(--orange);color:var(--deep)}
-.rule-list li:nth-child(3n+2) span{color:var(--muted)}
+.rule-list li{background:var(--mist);position:relative;padding-top:58px}
+.rule-list li::before{content:"";position:absolute;left:26px;top:24px;width:22px;height:22px;border-radius:50%;background:var(--orange);box-shadow:12px -6px 0 0 rgba(111,54,200,.9)}
+.rule-list span{color:var(--muted)}
 
 /* reference */
 .voices{background:var(--mist)}
@@ -319,20 +316,21 @@ footer a{color:#fff}
 
 <!-- PROHLÁŠENÍ -->
 <section class="intro" id="uvod">
-  <div class="wrap intro-grid">
-    <div class="intro-text">
+  <div class="wrap">
+    <div class="intro-top">
       <h1 class="big">Spojení. Energie.<br>Inspirace. Růst.</h1>
+      <div class="duo">
+        <a class="c c-p" href="#pridej-se"><span class="c-txt"><small>Chceš mezi nás?</small><b>Přidej se</b><em>tady →</em></span></a>
+        <a class="c c-o" href="#kalendar"><span class="lens"></span><span class="c-txt"><small>Nejbližší setkání</small><b>čt 7. 1.</b><em>Vize 2027</em></span></a>
+      </div>
+    </div>
+    <div class="intro-bottom">
       <p><b>Podnikající ženy, neformálně Podnikavky.</b> Setkání a klub pro ženy, které podnikají, nebo s podnikáním začínají. Přednášky s hosty, otevřené sdílení, kontakty a spolupráce. Přerov a Olomoucký kraj.</p>
       <div class="btns">
         <a class="btn purple" href="#kalendar">Termíny 2027</a>
         <a class="btn line" href="#clenstvi">Kolik to stojí</a>
       </div>
-      <a class="next-m" href="#kalendar"><span>Nejbližší setkání</span> čt 7. 1. · Workshop Vize 2027 →</a>
     </div>
-    <div class="duo">
-        <a class="c c-p" href="#pridej-se"><span class="c-txt"><small>Chceš mezi nás?</small><b>Přidej se</b><em>tady →</em></span></a>
-        <a class="c c-o" href="#kalendar"><span class="lens"></span><span class="c-txt"><small>Nejbližší setkání</small><b>čt 7. 1.</b><em>Vize 2027</em></span></a>
-      </div>
   </div>
 </section>
 

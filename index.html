@@ -102,15 +102,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 /* úvodní prohlášení */
 .intro{padding-block:clamp(56px,7vw,96px) clamp(64px,8vw,110px)}
 .big{font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:1.05;letter-spacing:-.03em;font-weight:700}
-.big .o{position:relative;white-space:nowrap}
-.big .o::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;top:.12em;bottom:.02em;border-radius:999px;background:var(--orange)}
-.big .p{color:var(--purple)}
-.big .m{color:var(--magenta)}
 .intro-grid{display:flex;align-items:center;justify-content:space-between;gap:clamp(28px,5vw,72px)}
 .intro-text{min-width:0}
 .intro-text p{font-size:1.2rem;max-width:34em;margin-top:28px}
 .intro-text .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-@media (max-width:860px){.intro-grid{flex-direction:column-reverse;align-items:flex-start}.duo{--r:clamp(90px,26vw,120px);align-self:center}}
+@media (max-width:860px){.duo{display:none}}
+.next-m{display:none}
+@media (max-width:860px){.next-m{display:flex;flex-direction:column;margin-top:24px;padding:14px 18px;border-radius:18px;background:var(--orange);color:var(--deep);text-decoration:none;font-weight:700}.next-m span{font-size:.85rem;font-weight:600}}
 
 /* o nás */
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
@@ -120,48 +118,52 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .story h2{margin-bottom:28px}
 .story p+p{margin-top:16px}
 .story .lead{font-size:1.25rem;font-weight:600}
-.vision{margin-top:clamp(60px,8vw,100px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.vision-band{background:var(--deep);color:#fff}
+.vision{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .vision .mark{width:clamp(90px,12vw,150px);height:auto}
 .vision blockquote{margin:0;font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1.3;font-weight:600}
-.vision blockquote b{color:var(--purple)}
-.vision cite{display:block;margin-top:14px;font-style:normal;font-family:var(--hand);font-size:1.2rem;color:var(--magenta)}
+.vision blockquote b{color:var(--orange)}
+.vision cite{display:block;margin-top:14px;font-style:normal;font-family:var(--hand);font-size:1.2rem;color:var(--lilac)}
 @media (max-width:800px){.story{grid-template-columns:1fr}.story-photo{max-width:420px}.vision{grid-template-columns:1fr}}
 
 /* kalendář */
-.cal-band{background:var(--deep);color:#fff}
-.cal-band h2{color:#fff}
+.cal-band{background:#fff;color:var(--ink)}
+.cal-band h2{color:var(--ink)}
 .cal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
-.cal-head p{max-width:30em;color:#ddd0f3}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:#ddd0f3;margin-top:14px}
+.cal-head p{max-width:30em;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--muted);margin-top:14px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
-.d-reg{background:var(--lilac)}
+.d-reg{background:var(--purple)}
 .d-spec{background:var(--orange)}
-.d-in{border:2.5px solid #fff}
+.d-in{border:2.5px solid var(--deep)}
 .events{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ev{position:relative;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:22px;padding:20px}
+.ev{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--mist);border:1.5px solid var(--mist);border-radius:22px;padding:20px}
 .ev-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
-.ev-m{font-weight:700;font-size:.95rem;color:#ddd0f3;display:flex;align-items:center;gap:8px}
+.ev-m{font-weight:700;font-size:.95rem;color:var(--muted);display:flex;align-items:center;gap:8px}
 .ev-d{display:flex;align-items:baseline;gap:6px}
 .ev-d b{font-size:2.3rem;line-height:1;letter-spacing:-.03em}
-.ev-d small{font-size:.85rem;color:#ddd0f3;font-weight:700}
+.ev-d small{font-size:.85rem;color:var(--muted);font-weight:700}
 .ev h3{font-size:1.15rem}
-.ev p{color:#ddd0f3;font-size:.95rem}
-.ev .host{color:#fff;font-weight:600}
-.ev .host::before{content:"Host: ";color:var(--orange)}
+.ev p{color:var(--muted);font-size:.95rem}
+.ev .host{color:var(--ink);font-weight:600}
+.ev .host::before{content:"Host: ";color:var(--magenta)}
+.ev.next .host{color:#fff}
+.ev.next .host::before{color:var(--orange)}
+.ev.next .d-in{border-color:#fff}
 .ev-go{margin-top:auto;padding-top:10px}
 .ev-go a{color:var(--deep);background:var(--orange);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;font-size:.92rem;display:inline-block}
-.ev-go span{font-size:.85rem;color:#ddd0f3}
-.ev.next{grid-column:span 2;background:var(--purple);border-color:var(--purple);padding:26px}
+.ev-go span{font-size:.85rem;color:var(--muted)}
+.ev.next{grid-column:span 2;background:var(--purple);border-color:var(--purple);padding:26px;color:#fff}
 .ev.next .ev-d b{font-size:3.4rem}
 .ev.next h3{font-size:1.6rem}
 .ev.next .ev-m,.ev.next p,.ev.next .ev-d small{color:#f1e9ff}
 .ev.next::after{content:"Nejbližší!";position:absolute;top:-14px;right:20px;background:var(--orange);color:var(--deep);font-family:var(--hand);font-weight:700;font-size:1.05rem;line-height:1;padding:6px 12px;border-radius:8px;transform:rotate(-4deg)}
-.ev.topics{grid-column:span 2;background:transparent;border-style:dashed}
+.ev.topics{grid-column:span 2;background:#fff;border:2px dashed var(--line)}
 .topics h3{font-size:1.3rem;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem}
-.chip i{font-style:normal;color:var(--orange)}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem}
+.chip i{font-style:normal;color:var(--magenta)}
 .topics p{margin-top:8px;font-size:.88rem}
 @media (max-width:1000px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.events{grid-template-columns:1fr}.ev.next,.ev.topics{grid-column:auto}}
@@ -319,12 +321,13 @@ footer a{color:#fff}
 <section class="intro" id="uvod">
   <div class="wrap intro-grid">
     <div class="intro-text">
-      <h1 class="big"><span class="p">Spojení.</span> <span class="o">Energie.</span><br><span class="m">Inspirace.</span> Růst.</h1>
+      <h1 class="big">Spojení. Energie.<br>Inspirace. Růst.</h1>
       <p><b>Podnikající ženy, neformálně Podnikavky.</b> Setkání a klub pro ženy, které podnikají, nebo s podnikáním začínají. Přednášky s hosty, otevřené sdílení, kontakty a spolupráce. Přerov a Olomoucký kraj.</p>
       <div class="btns">
         <a class="btn purple" href="#kalendar">Termíny 2027</a>
         <a class="btn line" href="#clenstvi">Kolik to stojí</a>
       </div>
+      <a class="next-m" href="#kalendar"><span>Nejbližší setkání</span> čt 7. 1. · Workshop Vize 2027 →</a>
     </div>
     <div class="duo">
         <a class="c c-p" href="#pridej-se"><span class="c-txt"><small>Chceš mezi nás?</small><b>Přidej se</b><em>tady →</em></span></a>
@@ -349,6 +352,12 @@ footer a{color:#fff}
         <p><strong>V roce 2027 pokračujeme jako klub Podnikající ženy:</strong> 7 setkání v InHubu Přerov, 2 akce s InHubem, turistika, letní piknik, víkendový pobyt a oslava na konci roku.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- VIZE -->
+<section class="vision-band" id="vize">
+  <div class="wrap">
     <div class="vision">
       <img class="mark" src="img/logo/svg/podnikajici_zeny_znak_barevne.svg" alt="" width="220" height="200">
       <blockquote>Komunita žen, které podnikají s <b>lehkostí, odvahou a naplněním</b>, aniž by ztrácely stabilitu ve svých vztazích a ve svém vnitřním světě. Ženy, které jsou spokojené nejen v tom, co tvoří, ale i v tom, jak žijí.<cite>naše vize</cite></blockquote>

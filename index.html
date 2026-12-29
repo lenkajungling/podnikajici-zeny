@@ -137,11 +137,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .d-in{background:var(--magenta)}
 .events{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .ev{position:relative;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.ev-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
-.ev-m{font-weight:700;font-size:.95rem;color:var(--muted);display:flex;align-items:center;gap:8px}
-.ev-d{display:flex;align-items:baseline;gap:6px}
-.ev-d b{font-size:2.1rem;line-height:1;letter-spacing:-.03em;font-weight:600}
-.ev-d small{font-size:.85rem;color:var(--muted);font-weight:700}
+.ev-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.ev-top .dot{margin-top:9px}
+.ev-when{display:flex;flex-direction:column;line-height:1.2}
+.ev-when b{font-size:1.45rem;font-weight:600;letter-spacing:-.02em}
+.ev-when span{font-size:.9rem;color:var(--muted);font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
 .ev h3{font-size:1.1rem;font-weight:600}
 .ev p{color:var(--muted);font-size:.95rem}
 .ev .host{color:var(--ink);font-weight:600}
@@ -153,9 +153,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#f
 .ev-go a{color:var(--deep);background:var(--orange);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;font-size:.92rem;display:inline-block}
 .ev-go span{font-size:.85rem;color:var(--muted)}
 .ev.next{grid-column:span 2;background:var(--purple);border-color:var(--purple);padding:26px;color:#fff}
-.ev.next .ev-d b{font-size:3rem}
+.ev.next .ev-when b{font-size:2rem}
+.ev.next .ev-when span{color:#f1e9ff}
 .ev.next h3{font-size:1.45rem}
-.ev.next .ev-m,.ev.next p,.ev.next .ev-d small{color:#f1e9ff}
+.ev.next p{color:#f1e9ff}
 .ev.next::after{content:"Nejbližší";position:absolute;top:-12px;right:20px;background:var(--orange);color:var(--deep);font-weight:700;font-size:.85rem;line-height:1;padding:7px 12px;border-radius:999px;transform:rotate(-3deg)}
 .ev.topics{grid-column:span 2;background:var(--mist);border-color:var(--mist)}
 .topics h3{font-size:1.3rem;margin-bottom:8px}
@@ -324,7 +325,7 @@ footer a{color:#fff}
       <h1 class="big">Spojení. Energie.<br>Inspirace. Růst.</h1>
       <div class="duo">
         <a class="c c-p" href="#pridej-se"><span class="c-txt"><small>Chceš mezi nás?</small><b>Přidej se</b><em>tady →</em></span></a>
-        <a class="c c-o" href="#kalendar"><span class="lens"></span><span class="c-txt"><small>Nejbližší setkání</small><b>čt 7. 1.</b><em>Vize 2027</em></span></a>
+        <a class="c c-o" href="#kalendar"><span class="lens"></span><span class="c-txt"><small>Nejbližší setkání</small><b>7. ledna</b><em>8:30–12:00</em></span></a>
       </div>
     </div>
     <div class="intro-bottom">
@@ -378,71 +379,71 @@ footer a{color:#fff}
           <span><i class="dot d-spec"></i>akce se členskou cenou</span>
         </div>
       </div>
-      <p>Pravidelná setkání jsou ve čtvrtek v InHubu Přerov. Čas pošleme po přihlášení. Na akce s InHubem se registruješ přímo u InHubu.</p>
+      <p>Setkání jsou ve čtvrtek od 8:30 do 12:00 v InHubu Přerov. Na akce s InHubem se registruješ přímo u InHubu.</p>
     </div>
     <ol class="events">
       <li class="ev next">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-in"></i>leden</span><span class="ev-d"><b>7</b><small>čt</small></span></div>
+        <div class="ev-top"><i class="dot d-in"></i><div class="ev-when"><b>7. ledna</b><span>čtvrtek · 8:30–12:00</span></div></div>
         <h3>Workshop Vize 2027</h3><p class="host">Dita Palaščáková</p><p>ve spolupráci s InHubem</p>
         <div class="ev-go"><a href="https://inhubprerov.eu/workshop-vize-2027/" target="_blank" rel="noopener">Registrace u InHubu →</a></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>únor</span><span class="ev-d"><b>11</b><small>čt</small></span></div>
+        <div class="ev-top"><i class="dot d-reg"></i><div class="ev-when"><b>11. února</b><span>čtvrtek · 8:30–12:00</span></div></div>
         <h3>AI: jak si zjednodušit podnikání</h3><p class="host">Martin Šimek, Napojeno</p><p>InHub Přerov</p>
         <div class="ev-go"><a href="#pridej-se">Přihlásit se</a></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>březen</span><span class="ev-d"><b>18</b><small>čt</small></span></div>
+        <div class="ev-top"><i class="dot d-reg"></i><div class="ev-when"><b>18. března</b><span>čtvrtek · 8:30–12:00</span></div></div>
         <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
         <div class="ev-go"><span>v ceně členství</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>duben</span><span class="ev-d"><b>15</b><small>čt</small></span></div>
+        <div class="ev-top"><i class="dot d-reg"></i><div class="ev-when"><b>15. dubna</b><span>čtvrtek · 8:30–12:00</span></div></div>
         <h3>Time management: podnikání a rodina</h3><p class="host">Petra Poledňáková, AP camp</p><p>InHub Přerov</p>
         <div class="ev-go"><span>v ceně členství</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-spec"></i>květen</span><span class="ev-d"><b>14.–16.</b><small>pá–ne</small></span></div>
+        <div class="ev-top"><i class="dot d-spec"></i><div class="ev-when"><b>14.–16. května</b><span>pátek–neděle</span></div></div>
         <h3>Víkendový pobyt</h3><p>místo upřesníme</p>
         <div class="ev-go"><span>členská cena</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>květen</span><span class="ev-d"><b>20</b><small>čt</small></span></div>
+        <div class="ev-top"><i class="dot d-reg"></i><div class="ev-when"><b>20. května</b><span>čtvrtek · 8:30–12:00</span></div></div>
         <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
         <div class="ev-go"><span>v ceně členství</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>červen</span><span class="ev-d"><b>17</b><small>čt</small></span></div>
+        <div class="ev-top"><i class="dot d-reg"></i><div class="ev-when"><b>17. června</b><span>čtvrtek · 8:30–12:00</span></div></div>
         <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
         <div class="ev-go"><span>v ceně členství</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-spec"></i>červenec</span><span class="ev-d"><b>?</b></span></div>
-        <h3>Turistika</h3><p>termín upřesníme</p>
+        <div class="ev-top"><i class="dot d-spec"></i><div class="ev-when"><b>červenec</b><span>termín upřesníme</span></div></div>
+        <h3>Turistika</h3>
         <div class="ev-go"><span>členská cena</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-spec"></i>srpen</span><span class="ev-d"><b>?</b></span></div>
-        <h3>Letní piknik</h3><p>park Michalov, Přerov · termín upřesníme</p>
+        <div class="ev-top"><i class="dot d-spec"></i><div class="ev-when"><b>srpen</b><span>termín upřesníme</span></div></div>
+        <h3>Letní piknik</h3><p>park Michalov, Přerov</p>
         <div class="ev-go"><span>členská cena</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-in"></i>září</span><span class="ev-d"><b>16</b><small>čt</small></span></div>
+        <div class="ev-top"><i class="dot d-in"></i><div class="ev-when"><b>16. září</b><span>čtvrtek · 8:30–12:00</span></div></div>
         <h3>Setkání ve spolupráci s InHubem</h3><p>InHub Přerov</p>
         <div class="ev-go"><span>registrace u InHubu</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>říjen</span><span class="ev-d"><b>21</b><small>čt</small></span></div>
+        <div class="ev-top"><i class="dot d-reg"></i><div class="ev-when"><b>21. října</b><span>čtvrtek · 8:30–12:00</span></div></div>
         <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
         <div class="ev-go"><span>v ceně členství</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-reg"></i>listopad</span><span class="ev-d"><b>18</b><small>čt</small></span></div>
+        <div class="ev-top"><i class="dot d-reg"></i><div class="ev-when"><b>18. listopadu</b><span>čtvrtek · 8:30–12:00</span></div></div>
         <h3>Setkání podnikajících žen</h3><p>InHub Přerov · host brzy</p>
         <div class="ev-go"><span>v ceně členství</span></div>
       </li>
       <li class="ev">
-        <div class="ev-top"><span class="ev-m"><i class="dot d-spec"></i>prosinec</span><span class="ev-d"><b>3</b><small>pá</small></span></div>
+        <div class="ev-top"><i class="dot d-spec"></i><div class="ev-when"><b>3. prosince</b><span>pátek</span></div></div>
         <h3>Oslava a ohlédnutí za rokem</h3><p>místo upřesníme</p>
         <div class="ev-go"><span>členská cena</span></div>
       </li>
@@ -595,7 +596,7 @@ footer a{color:#fff}
   <div class="wrap join-grid">
     <div>
       <h2>Přidáš se?</h2>
-      <p class="say">Napiš nám pár údajů. Pošleme ti podrobnosti, čas a platební údaje. Místo máš jisté po zaplacení.</p>
+      <p class="say">Napiš nám pár údajů. Pošleme ti podrobnosti a platební údaje. Místo máš jisté po zaplacení.</p>
       <p class="hint">Na lednový workshop Vize 2027 se registruješ <a href="https://inhubprerov.eu/workshop-vize-2027/" target="_blank" rel="noopener">přímo u InHubu</a>.</p>
     </div>
     <form class="form" action="https://formspree.io/f/mdavpakp" method="POST" id="prihlaska">
@@ -640,7 +641,7 @@ footer a{color:#fff}
       </details>
       <details>
         <summary>Kde a kdy se scházíte?</summary>
-        <p>Pravidelná setkání jsou ve čtvrtek v InHubu Přerov, termíny najdeš v <a href="#kalendar">kalendáři</a>. Přesný čas ti pošleme po <a href="#pridej-se">přihlášení</a>.</p>
+        <p>Setkání jsou ve čtvrtek od 8:30 do 12:00 v InHubu Přerov. Termíny najdeš v <a href="#kalendar">kalendáři</a>.</p>
       </details>
       <details>
         <summary>Kolik to stojí?</summary>
